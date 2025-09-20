@@ -1,0 +1,256 @@
+ 
+       *{
+        margin:0;
+        padding:0;
+        box-sizing: border-box;
+       }
+
+       
+
+       .wrapper {
+        width: 100%;
+        padding-top: 30px; 
+        }
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        
+
+        img {
+            max-width: 100%;
+            height: auto;    
+            display: block;
+        }
+
+
+
+        .cart a {
+            display: flex;
+            align-items: center;
+            position: relative;
+            top: -8px;
+    
+        }
+
+        header {
+            display: block; 
+            width: 100%;
+            padding: 50px 0;
+           margin-top: 40px;
+        }
+        
+        header .logo {
+            width: 40%;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1E1B4B; 
+        }
+
+        
+/*поиск*/
+.search-box {
+    position: relative;
+    max-width: 400px;
+    margin: 30px 0 0 0;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 20px 12px 45px; /* Больше отступ слева для иконки */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px; /* Позиция слева */
+    top: 50%;
+    transform: translateY(-50%); /* Центрирование по вертикали */
+    width: 20px;
+    height: 20px;
+}
+
+        .cart img {
+         width: 38px;
+         height: 38px;
+        }
+
+         
+        
+        .wrapper .container {
+            max-width: 1350px; 
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 0px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            text-wrap: nowrap;
+            margin-bottom: 50px;
+        
+        }
+
+        .nav{
+            width: auto;
+        }
+        
+        .nav a {
+            color: #1E1B4B;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 15px;
+           
+        }
+
+        
+
+        header nav {
+            float: right;
+            width: 50%;
+        }
+
+        header nav ul{
+            list-style: none;
+            display:flex;
+            justify-content: space-between;
+            gap: 20px;
+        
+        }
+
+        header nav ul li{
+            display: inline-block;
+            margin: 0 12px;
+        }
+
+        header nav ul li a{
+            color:#1E1B4B;
+           font-weight: 38px; 
+           font-size: 18px;
+        }
+        
+        header nav ul li:not(.cart) a:hover{
+            border-bottom: 1.8px solid #4F46E5; 
+        }
+
+       .cart a:hover {
+        transform: scale(1.1);
+       }
+
+       /*футер*/
+    .footer {
+    background: black;
+    color: white;
+    padding: 60px 0 20px;
+    }
+
+.footer-container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-logo {
+    font-size: 28px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.footer-description {
+    font-size: 16px;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.footer-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.contact-info p {
+    margin-bottom: 12px;
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+.payment-methods {
+    margin-top: 10px;
+}
+.payment-methods {
+    display:flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(131, 127, 127);
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .footer-section {
+        min-width: 100%;
+    }
+}
+
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
