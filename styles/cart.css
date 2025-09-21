@@ -1,0 +1,164 @@
+.cart-page {
+    max-width: 100%;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cart-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.wrapper{
+    background-color: #FAFAFA;
+}
+/* Левая колонка - товары */
+.cart-items-column {
+    flex: 1;
+    background: #FAFAFA;
+    padding: 30px;
+
+}
+
+.cart-header {
+    padding: 0 100px;
+    max-width: 1355px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid white;
+}
+
+.cart-header h2 {
+    font-size: 28px;
+    color: black;
+    margin: 0;
+}
+
+.cart-count {
+    color: #666;
+    font-size: 16px;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #f1f1f1;
+    border-radius: 8px;
+    background: white;
+}
+
+.item-image {
+    width: 80px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1E1B4B;
+    margin: 0 0 8px 0;
+}
+
+.item-author {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 12px 0;
+}
+
+.item-price {
+    font-size: 18px;
+    font-weight: 600;
+    color:black;
+}
+
+/* Правая колонка - итоги */
+.order-summary-column {
+    flex: 0 0 350px;
+    top: 20px;
+}
+
+.order-summary {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.order-summary h3 {
+    margin: 0 0 20px 0;
+    color: #1E1B4B;
+    font-size: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.summary-row.total {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1E1B4B;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    margin-top: 15px;
+}
+
+.shipping-note {
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    margin: 10px 0;
+    padding: 10px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px dashed #ddd;
+}
+
+.checkout-btn {
+    width: 100%;
+    background: black;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+.checkout-btn:hover {
+    background:#1E1B4B;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .cart-content {
+        flex-direction: column;
+    }
+    
+    .order-summary-column {
+        flex: 1;
+        width: 100%;
+    }
+}

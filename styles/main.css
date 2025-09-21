@@ -58,7 +58,7 @@
 
 .search-input {
     width: 100%;
-    padding: 12px 20px 12px 45px; /* Больше отступ слева для иконки */
+    padding: 12px 20px 12px 45px; 
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 16px;
@@ -66,9 +66,9 @@
 
 .search-icon {
     position: absolute;
-    left: 15px; /* Позиция слева */
+    left: 15px; 
     top: 50%;
-    transform: translateY(-50%); /* Центрирование по вертикали */
+    transform: translateY(-50%); 
     width: 20px;
     height: 20px;
 }

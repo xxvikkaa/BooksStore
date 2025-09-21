@@ -69,7 +69,7 @@
 
 .search-input {
     width: 100%;
-    padding: 12px 20px 12px 45px; /* Больше отступ слева для иконки */
+    padding: 12px 20px 12px 45px; 
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 16px;
@@ -77,9 +77,9 @@
 
 .search-icon {
     position: absolute;
-    left: 15px; /* Позиция слева */
+    left: 15px;
     top: 50%;
-    transform: translateY(-50%); /* Центрирование по вертикали */
+    transform: translateY(-50%); 
     width: 20px;
     height: 20px;
 }
@@ -181,7 +181,7 @@
 /*bestbook*/
  .banner-content {
     display: flex;
-    align-items: center;    /* Выравниваем по вертикали по центру */
+    align-items: center;    
     gap: 60px;
     max-width: 1200px;
     margin-bottom: 50px;
@@ -250,7 +250,7 @@
  /*banner2*/
  .banner2-content {
     display: flex;
-    align-items: center;    /* Выравниваем по вертикали по центру */
+    align-items: center;    
     gap: 60px;
     max-width: 1200px;
     padding: 60px 20px;
