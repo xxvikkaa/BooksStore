@@ -1,28 +1,40 @@
+:root{
+    --accent: #6366F1;
+    --fontcolor: #1E1B4B;
+    --bg:#E4E4E7;
+}
 /*заголовок1*/
 .head{
      padding: 0px 0px;
+     padding-top: 100px;
       
 }
 
+header{
+    background-color:var(--bg) ;
+    z-index: 1000;
+}
+
 .wrapper {
-    max-width: 100%; 
     margin: 0 auto; 
-    background-color: #E4E4E7;
+    background-color: var(--bg);
     width: 100%;
     overflow: hidden;
+       height: 630px;
+       padding-bottom: 100px;
+
 }
 
 .head 
  {
-   max-width: 1355px; 
-   min-height: 530px;
    width: 100%;
    margin: 0 auto;
    gap: 200px;
-   padding: 0 0px;
    display: flex;
   flex-wrap: wrap;
-    
+  padding-left: 60px;
+  padding-right: 60px;
+  overflow: hidden;
 }
 
 .header-title{
@@ -35,10 +47,11 @@
    
   font-size: 56px;
   font-weight: bold;
-  background: linear-gradient(90deg, #1E1B4B 40%, #6366F1 60%);
+  background: linear-gradient(90deg,#1E1B4B  40%, #6366F1 60%);
   background-clip: text;
   color: transparent;
   display: inline-block;
+  padding-bottom: 15px;
 }
 
 .header-title p{
@@ -46,6 +59,7 @@
   line-height: 24px;
   font-weight: 400;
   padding-top: 20px;
+  padding-bottom: 15px;
 }
 
 .head img{
@@ -104,85 +118,15 @@
 
 
 
-/*карточки*/
-
-.books-grid {
-    display: flex;
-    gap: 45px;
-    justify-content: center; 
-    margin-bottom: 40px; 
-}
-
-.book-image {
-    width: 220px; 
-    height: 200px; 
-    object-fit: cover; 
-    border-radius: 8px 8px 8px 8px; 
-    margin-bottom: 15px; 
-}
-
-.book-card{
-   width: 250px; 
-    height: 460px;
-    background: #EEF2FF;               
-    padding: 25px;                     
-    border-radius: 10px;               
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
-    transition: transform 0.3s ease;   
-    overflow: hidden;
-    text-align: left; 
-
-}
-
-.book-card:hover {
-    transform: translateY(-5px);      
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); 
-}
-
-
-.book-title {
-    font-size: 20px;                   
-    font-weight: 600;                 
-    color: #1E1B4B;                    
-    margin-bottom: 10px;               
-}
-
-.book-rating {
-    color: #818CF8;                       
-    font-size: 14px;                   
-    margin-bottom: 15px;               
-}
-
-.book-description {
-    color: #666;                       
-    line-height: 1.6;                  
-    margin-bottom: 20px;  
-    font-size: 12px;               
-}
-
-.add-cart-btn {
-    text-align: center;
-    background: #06060d;               
-    color: white;                     
-    border: none;                     
-    padding: 12px 25px;                
-    border-radius: 6px;               
-    font-weight: 600;                  
-    transition: background 0.3s; 
-    margin: 0 auto;
-    display: block;
-
-}
-
-.add-cart-btn:hover {
-    background:#1E1B4B;               
-}
 
 /*bestbook*/
+.table-banner{
+    min-width: 100%;
+}
  .banner-content {
     display: flex;
     align-items: center;    
-    gap: 60px;
+    gap: 30px;
     max-width: 1200px;
     margin-bottom: 50px;
     padding: 60px 20px;
@@ -201,11 +145,11 @@
 }
 
 .banner-text .blue{
-  color:#1E1B4B
+  color:var(--fontcolor)
 }
 
 .banner-text:not(.blue) {
-  color:#6366F1;
+  color:var(--accent);
 }
 
 .banner-text p{
@@ -216,7 +160,7 @@
 
 .banner-text button{
     text-align: center;
-    background: #6366F1;               
+    background: var(--accent);               
     color: white;                     
     border: none;                     
     padding: 12px 25px;                
@@ -226,7 +170,7 @@
 }
 
 .banner-text button:hover{
-    background:#1E1B4B; 
+    background: var(--fontcolor); 
 }
 
 .stats-grid {
@@ -251,14 +195,13 @@
  .banner2-content {
     display: flex;
     align-items: center;    
-    gap: 60px;
-    max-width: 1200px;
-    padding: 60px 20px;
     justify-content: space-between; 
+    padding-right: 60px;
 }
  .banner2{
     background-color: #FEF9C3;
      margin-bottom: 50px;
+     min-width: 100%;
  }
 
  .banner2-text .tit {
@@ -268,8 +211,7 @@
  }
 
  .banner2-text {
-    flex: 5;
-    padding: 0px 60px;
+    padding-left: 60px;
     text-align: left;
  }
 
@@ -278,12 +220,11 @@
     
     height: 250px;
     width: 250px;
-    flex:1;     
  }
 
  .banner2-text button{
     text-align: center;
-    background: #6366F1;               
+    background: var(--accent);               
     color: white;                     
     border: none;                     
     padding: 12px 25px;                

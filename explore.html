@@ -6,12 +6,16 @@
     <title>Books - Header</title>
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/explore.css">
+         <link rel="stylesheet" href="fontawesome-free-7.0.1-web/css/all.min.css">
+
 </head>
 <body>
     <!-- HEADER -->
     <div class="wrapper">
         <header class="container">
-                <span class="logo">Books</span>
+                <a href="home.html" class="logo-link">
+                    <span class="logo">Books</span>
+                </a>
                 <nav class="nav">
                     <ul>
                         <li><a href="home.html">HOME</a></li>
@@ -30,8 +34,8 @@
                 <!-- Поисковая строка -->
                 <div class="search-box">
                     <input type="text" class="search-input" placeholder="Search for Books...">
-                    <span class="search-icon">🔍</span>
-                </div>
+                    <span class="search-icon"><i class="fas fa-search"></i></span>
+                </div> 
                 </div>
                 <img src="images/Awar.svg" alt="">
             
@@ -42,42 +46,55 @@
     <div class="container">
         <h2 class="section-title">New Releases</h2>
         
-        <div class="books-grid">
+       <ul class="books-grid">
             <!-- Книга 1 -->
-            <div class="book-card">
+            <li class="book-card">
                 <img src="images/b1.svg" alt="Cooking Made Easy" class="book-image">
                 <h3 class="book-title">Cooking Made Easy</h3>
-                <div class="book-rating">Emily Clark • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Emily Clark • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">Simple and delicious recipes for everyday cooking.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>  Add To Cart</button>
+            </li>
 
-             <!-- Книга 2 -->
-            <div class="book-card">
-                <img src="images/b2.svg" alt="" class="book-image">
+            <!-- Книга 2 -->
+            <li class="book-card">
+                <img src="images/b2.svg" alt="Mystery of the Island" class="book-image">
                 <h3 class="book-title">Mystery of the Island</h3>
-                <div class="book-rating">Jane Smith • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Jane Smith • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">A gripping mystery novel that keeps you guessing till the end.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
             <!-- Книга 3 -->
-            <div class="book-card">
-                <img src="images/b3.svg" alt="" class="book-image">
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
                 <h3 class="book-title">Shadows of Doubt</h3>
-                <div class="book-rating">Emma Watson • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
-             <!-- Книга 4 -->
-            <div class="book-card">
-                <img src="images/b4.svg" alt="" class="book-image">
+            <!-- Книга 4 -->
+            <li class="book-card">
+                <img src="images/b4.svg" alt="Taste of Italy" class="book-image">
                 <h3 class="book-title">Taste of Italy</h3>
-                <div class="book-rating">Gina Rossi • ⭐️⭐️⭐️⭐️</div>
-                <p class="book-description">Authentic Italian recipes to bring theflavors of Italy home.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <div class="book-details">
+                    <span class="book-author">Gina Rossi • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">Authentic Italian recipes to bring the flavors of Italy home.</p>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+        </ul>
 
    </section>
 
@@ -85,42 +102,55 @@
     <div class="container">
         <h2 class="section-title">Top Rated Books</h2>
         
-        <div class="books-grid">
+        <ul class="books-grid">
             <!-- Книга 1 -->
-            <div class="book-card">
+            <li class="book-card">
                 <img src="images/b1.svg" alt="Cooking Made Easy" class="book-image">
                 <h3 class="book-title">Cooking Made Easy</h3>
-                <div class="book-rating">Emily Clark • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Emily Clark • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">Simple and delicious recipes for everyday cooking.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
-             <!-- Книга 2 -->
-            <div class="book-card">
-                <img src="images/b2.svg" alt="" class="book-image">
+            <!-- Книга 2 -->
+            <li class="book-card">
+                <img src="images/b2.svg" alt="Mystery of the Island" class="book-image">
                 <h3 class="book-title">Mystery of the Island</h3>
-                <div class="book-rating">Jane Smith • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Jane Smith • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">A gripping mystery novel that keeps you guessing till the end.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
             <!-- Книга 3 -->
-            <div class="book-card">
-                <img src="images/b3.svg" alt="" class="book-image">
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
                 <h3 class="book-title">Shadows of Doubt</h3>
-                <div class="book-rating">Emma Watson • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
-             <!-- Книга 4 -->
-            <div class="book-card">
-                <img src="images/b4.svg" alt="" class="book-image">
+            <!-- Книга 4 -->
+            <li class="book-card">
+                <img src="images/b4.svg" alt="Taste of Italy" class="book-image">
                 <h3 class="book-title">Taste of Italy</h3>
-                <div class="book-rating">Gina Rossi • ⭐️⭐️⭐️⭐️</div>
-                <p class="book-description">Authentic Italian recipes to bring theflavors of Italy home.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <div class="book-details">
+                    <span class="book-author">Gina Rossi • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">Authentic Italian recipes to bring the flavors of Italy home.</p>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+        </ul>
 
    </section>
 
@@ -128,42 +158,55 @@
     <div class="container">
         <h2 class="section-title">Our Suggetion</h2>
         
-        <div class="books-grid">
+        <ul class="books-grid">
             <!-- Книга 1 -->
-            <div class="book-card">
+            <li class="book-card">
                 <img src="images/b1.svg" alt="Cooking Made Easy" class="book-image">
                 <h3 class="book-title">Cooking Made Easy</h3>
-                <div class="book-rating">Emily Clark • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Emily Clark • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">Simple and delicious recipes for everyday cooking.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
-             <!-- Книга 2 -->
-            <div class="book-card">
-                <img src="images/b2.svg" alt="" class="book-image">
+            <!-- Книга 2 -->
+            <li class="book-card">
+                <img src="images/b2.svg" alt="Mystery of the Island" class="book-image">
                 <h3 class="book-title">Mystery of the Island</h3>
-                <div class="book-rating">Jane Smith • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Jane Smith • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">A gripping mystery novel that keeps you guessing till the end.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
             <!-- Книга 3 -->
-            <div class="book-card">
-                <img src="images/b3.svg" alt="" class="book-image">
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
                 <h3 class="book-title">Shadows of Doubt</h3>
-                <div class="book-rating">Emma Watson • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
-             <!-- Книга 4 -->
-            <div class="book-card">
-                <img src="images/b4.svg" alt="" class="book-image">
+            <!-- Книга 4 -->
+            <li class="book-card">
+                <img src="images/b4.svg" alt="Taste of Italy" class="book-image">
                 <h3 class="book-title">Taste of Italy</h3>
-                <div class="book-rating">Gina Rossi • ⭐️⭐️⭐️⭐️</div>
-                <p class="book-description">Authentic Italian recipes to bring theflavors of Italy home.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <div class="book-details">
+                    <span class="book-author">Gina Rossi • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">Authentic Italian recipes to bring the flavors of Italy home.</p>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+        </ul>
 
    </section>
 
@@ -171,45 +214,57 @@
     <div class="container">
         <h2 class="section-title">Most Popular Books</h2>
         
-        <div class="books-grid">
+        <ul class="books-grid">
             <!-- Книга 1 -->
-            <div class="book-card">
+            <li class="book-card">
                 <img src="images/b1.svg" alt="Cooking Made Easy" class="book-image">
                 <h3 class="book-title">Cooking Made Easy</h3>
-                <div class="book-rating">Emily Clark • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Emily Clark • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">Simple and delicious recipes for everyday cooking.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
-             <!-- Книга 2 -->
-            <div class="book-card">
-                <img src="images/b2.svg" alt="" class="book-image">
+            <!-- Книга 2 -->
+            <li class="book-card">
+                <img src="images/b2.svg" alt="Mystery of the Island" class="book-image">
                 <h3 class="book-title">Mystery of the Island</h3>
-                <div class="book-rating">Jane Smith • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Jane Smith • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">A gripping mystery novel that keeps you guessing till the end.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
             <!-- Книга 3 -->
-            <div class="book-card">
-                <img src="images/b3.svg" alt="" class="book-image">
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
                 <h3 class="book-title">Shadows of Doubt</h3>
-                <div class="book-rating">Emma Watson • ⭐️⭐️⭐️⭐️</div>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
                 <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
 
-             <!-- Книга 4 -->
-            <div class="book-card">
-                <img src="images/b4.svg" alt="" class="book-image">
+            <!-- Книга 4 -->
+            <li class="book-card">
+                <img src="images/b4.svg" alt="Taste of Italy" class="book-image">
                 <h3 class="book-title">Taste of Italy</h3>
-                <div class="book-rating">Gina Rossi • ⭐️⭐️⭐️⭐️</div>
-                <p class="book-description">Authentic Italian recipes to bring theflavors of Italy home.</p>
-                <button class="add-cart-btn">Add To Cart</button>
-            </div>
+                <div class="book-details">
+                    <span class="book-author">Gina Rossi • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">Authentic Italian recipes to bring the flavors of Italy home.</p>
+                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+        </ul>
 
    </section>
-
 
 <footer class="footer">
     <div class="footer-container">
@@ -221,8 +276,8 @@
         <div class="footer-section">
             <h3 class="footer-title">Quick Links</h3>
             <ul class="footer-links">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">About Us</a></li>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html">About Us</a></li>
                 <li><a href="#">Contact</a></li>
             </ul>
         </div>
@@ -230,9 +285,20 @@
         <div class="footer-section">
             <h3 class="footer-title">Contact</h3>
             <div class="contact-info">
-                <p>Email: masonukr@gmail.com</p>
-                <p>Phone: +91 7061543815</p>
-                <p>MMEC, Mullana - 133207</p>
+                <p>
+                    <a href="mailto:masonukr@gmail.com" class="contact-link">
+                    Email: masonukr@gmail.com
+                    </a>
+                </p>
+                <p><a href="tel:+917061543815" class="contact-link">
+                    +91 7061543815
+                   </a>
+                </p>
+                <p><a href="https://maps.google.com/?q=MMEC, Mullana, 133207" 
+                      target="_blank" class="contact-link">
+                      MMEC, Mullana - 133207
+                  </a>  
+                </p>
             </div>
         </div>
 
