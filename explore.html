@@ -22,7 +22,10 @@
                         <li class="active"><a href="explore.html">EXPLORE</a></li>
                         <li><a href="#">SHOP</a></li>
                         <li><a href="#">SELL YOUR BOOK</a></li>
-                        <li class="cart"><a href="cart.html"><img src="images/cart.svg" alt=""></a></li> 
+                        <li class="cart-countt">
+                        <a class="cart" href="cart.html"><i class="fas fa-shopping-cart"></i></a> 
+                        <span class="count-iconn"></span>
+                        </li> 
                      </ul>
                 </nav>
         </header>   
@@ -41,12 +44,15 @@
             
             </div>
     </div>
-
+<div id="main-content">
     <section class="best-seller">
     <div class="container">
         <h2 class="section-title">New Releases</h2>
+
+        <div class="carousel-container">
         
-       <ul class="books-grid">
+        <ul class="books-grid carousel-track">
+           
             <!-- Книга 1 -->
             <li class="book-card">
                 <img src="images/b1.svg" alt="Cooking Made Easy" class="book-image">
@@ -56,7 +62,8 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">Simple and delicious recipes for everyday cooking.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>  Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(1)"> 
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 2 -->
@@ -68,7 +75,22 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">A gripping mystery novel that keeps you guessing till the end.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn"onclick="addToCart(2)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+            
+
+            <!-- Книга 3 -->
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
+                <h3 class="book-title">Shadows of Doubt</h3>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 3 -->
@@ -80,7 +102,21 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+
+            <!-- Книга 3 -->
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
+                <h3 class="book-title">Shadows of Doubt</h3>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 4 -->
@@ -92,17 +128,25 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">Authentic Italian recipes to bring the flavors of Italy home.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(4)"> 
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
+            
         </ul>
-
-   </section>
+    </div>
+    <div class="carousel-dots">
+    </div>
+</div>
+</section>
 
    <section class="best-seller">
     <div class="container">
         <h2 class="section-title">Top Rated Books</h2>
+
+        <div class="carousel-container">
         
-        <ul class="books-grid">
+        <ul class="books-grid carousel-track">
+           
             <!-- Книга 1 -->
             <li class="book-card">
                 <img src="images/b1.svg" alt="Cooking Made Easy" class="book-image">
@@ -112,7 +156,8 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">Simple and delicious recipes for everyday cooking.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(1)"> 
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 2 -->
@@ -124,7 +169,22 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">A gripping mystery novel that keeps you guessing till the end.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn"onclick="addToCart(2)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+            
+
+            <!-- Книга 3 -->
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
+                <h3 class="book-title">Shadows of Doubt</h3>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 3 -->
@@ -136,7 +196,21 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+
+            <!-- Книга 3 -->
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
+                <h3 class="book-title">Shadows of Doubt</h3>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 4 -->
@@ -148,17 +222,25 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">Authentic Italian recipes to bring the flavors of Italy home.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(4)"> 
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
+            
         </ul>
-
-   </section>
+    </div>
+    <div class="carousel-dots">
+    </div>
+</div>
+</section>
 
    <section class="best-seller">
     <div class="container">
         <h2 class="section-title">Our Suggetion</h2>
+
+        <div class="carousel-container">
         
-        <ul class="books-grid">
+        <ul class="books-grid carousel-track">
+           
             <!-- Книга 1 -->
             <li class="book-card">
                 <img src="images/b1.svg" alt="Cooking Made Easy" class="book-image">
@@ -168,7 +250,8 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">Simple and delicious recipes for everyday cooking.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(1)"> 
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 2 -->
@@ -180,7 +263,22 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">A gripping mystery novel that keeps you guessing till the end.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn"onclick="addToCart(2)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+            
+
+            <!-- Книга 3 -->
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
+                <h3 class="book-title">Shadows of Doubt</h3>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 3 -->
@@ -192,7 +290,21 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+
+            <!-- Книга 3 -->
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
+                <h3 class="book-title">Shadows of Doubt</h3>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 4 -->
@@ -204,17 +316,25 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">Authentic Italian recipes to bring the flavors of Italy home.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(4)"> 
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
+            
         </ul>
-
-   </section>
+    </div>
+    <div class="carousel-dots">
+    </div>
+</div>
+</section>
 
    <section class="best-seller">
     <div class="container">
         <h2 class="section-title">Most Popular Books</h2>
+
+        <div class="carousel-container">
         
-        <ul class="books-grid">
+        <ul class="books-grid carousel-track">
+           
             <!-- Книга 1 -->
             <li class="book-card">
                 <img src="images/b1.svg" alt="Cooking Made Easy" class="book-image">
@@ -224,7 +344,8 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">Simple and delicious recipes for everyday cooking.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(1)"> 
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 2 -->
@@ -236,7 +357,22 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">A gripping mystery novel that keeps you guessing till the end.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn"onclick="addToCart(2)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+            
+
+            <!-- Книга 3 -->
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
+                <h3 class="book-title">Shadows of Doubt</h3>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 3 -->
@@ -248,7 +384,21 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+            </li>
+
+            <!-- Книга 3 -->
+            <li class="book-card">
+                <img src="images/b3.svg" alt="Shadows of Doubt" class="book-image">
+                <h3 class="book-title">Shadows of Doubt</h3>
+                <div class="book-details">
+                    <span class="book-author">Emma Watson • </span>
+                    <span class="book-rating">⭐️⭐️⭐️⭐️</span>
+                </div>
+                <p class="book-description">A detective novel filled with twists and unexpected turns.</p>
+                <button class="add-cart-btn" onclick="addToCart(3)">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
 
             <!-- Книга 4 -->
@@ -260,12 +410,17 @@
                     <span class="book-rating">⭐️⭐️⭐️⭐️</span>
                 </div>
                 <p class="book-description">Authentic Italian recipes to bring the flavors of Italy home.</p>
-                <button class="add-cart-btn"> <i class="fas fa-shopping-cart"></i>Add To Cart</button>
+                <button class="add-cart-btn" onclick="addToCart(4)"> 
+                    <i class="fas fa-shopping-cart"></i>Add To Cart</button>
             </li>
+            
         </ul>
-
-   </section>
-
+    </div>
+    <div class="carousel-dots">
+    </div>
+</div>
+</section>
+</div>
 <footer class="footer">
     <div class="footer-container">
         <div class="footer-section">
@@ -316,6 +471,10 @@
         <p>© 2025 Books. All rights reserved. </p>
     </div>
 </footer>
-   
+   <script src="js/carousel.js"></script>
+   <script src="js/cart.js"></script>
+   <script src="js/search.js"></script>
+
+
 </body>
 </html>
