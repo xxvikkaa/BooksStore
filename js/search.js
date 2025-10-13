@@ -1,25 +1,60 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const searchInput = document.querySelector('.search-input');
+import { CarouselModule } from './carousel.js';
 
-    createResultsCont();
-    document.getElementById('search-result').style.display = 'none';
-    
-    if (searchInput) {
-        searchInput.addEventListener('input', function() {
-            handleSearch(this.value);
-        });
-    }
-    
-    const backButton = document.getElementById('back-to-main');
-    if (backButton) {
-        backButton.addEventListener('click', function() {
-            document.getElementById('main-content').style.display = 'block';
-            document.getElementById('search-result').style.display = 'none';
-            searchInput.value = ''; 
-        });
-    }
+export const SearchModule = (() => {
+    let searchInput = null;
+    let books = []; 
 
-    function createResultsCont(){
+    const init = (booksData) => { 
+        books = booksData; 
+        setupSearch();
+    };
+
+
+    const setupSearch = () => {
+        searchInput = document.querySelector('.search-input');
+        
+        createResultsContainer();
+        document.getElementById('search-result').style.display = 'none';
+        if (searchInput) {
+            const debouncedHandleSearch = debounce(function(value) {
+                handleSearch(value);
+            }, 300);
+            
+            searchInput.addEventListener('input', function() {
+                debouncedHandleSearch(this.value);
+            });
+        }
+        
+        setupBackButton();
+    };
+    const debounce = (func, delay) => {
+        let timeoutId;
+        
+        return function(...args) {
+            clearTimeout(timeoutId);
+            timeoutId = setTimeout(() => {
+                func.apply(this, args);
+            }, delay);
+        };
+    };
+        
+        
+        
+
+    const setupBackButton = () => {
+        const backButton = document.getElementById('back-to-main');
+        if (backButton) {
+            backButton.addEventListener('click', function() {
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('search-result').style.display = 'none';
+                if (searchInput) {
+                    searchInput.value = ''; 
+                }
+            });
+        }
+    };
+
+    const createResultsContainer = () => {
         if(document.getElementById('search-result')){
             return;
         }
@@ -39,9 +74,9 @@ document.addEventListener('DOMContentLoaded', function() {
         `;
         const footer = document.querySelector('.footer');
         document.body.insertBefore(searchResult, footer);
-    }
+    };
 
-    function handleSearch(searchTerm){
+    const handleSearch = (searchTerm) => {
         const mainContent = document.getElementById('main-content');
 
         if(!searchTerm.trim()){
@@ -53,14 +88,14 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        const foundBooks = SearchBooks(searchTerm);
-        createResultsCont();
+        const foundBooks = searchBooks(searchTerm);
+        createResultsContainer();
         document.getElementById('search-result').style.display = 'block';
         mainContent.style.display = 'none';
         displaySearchResults(foundBooks);
-    }
+    };
 
-    function SearchBooks(searchTerm){
+    const searchBooks = (searchTerm) => {
         const searchText = searchTerm.toLowerCase().trim();
         const foundBooks = [];
         const uniqueIds = new Set();
@@ -82,9 +117,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         
         return foundBooks;
-    }
+    };
 
-    function createBookCard(book) {
+    const createBookCard = (book) => {
         const bookCard = document.createElement('div');
         bookCard.className = 'book-card';
         bookCard.innerHTML = `
@@ -95,14 +130,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 <span class="book-rating">${'⭐️'.repeat(book.rating)}</span>
             </div>
             <p class="book-description">${book.description}</p>
-            <button class="add-cart-btn" onclick="addToCart(${book.id})">
+            <button class="add-cart-btn" data-book-id="${book.id}">
                 <i class="fas fa-shopping-cart"></i>Add To Cart
             </button>
         `;
         return bookCard;
-    }
+    };
 
-    function displaySearchResults(books){
+    const displaySearchResults = (books) => {
         const resultsGrid = document.getElementById('results-grid');
         resultsGrid.innerHTML = '';
 
@@ -111,13 +146,28 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        const booksContainer = document.createElement('div');
-        booksContainer.className = 'books-grid';
+        const carouselContainer = document.createElement('div');
+        carouselContainer.className = 'best-seller'; 
+        const container = document.createElement('div');
+        container.className = 'container';
+        
+        const carouselTrack = document.createElement('div');
+        carouselTrack.className = 'carousel-track';
         
         books.forEach(bookCard => {
-            booksContainer.appendChild(bookCard);
+            carouselTrack.appendChild(bookCard);
         });
         
-        resultsGrid.appendChild(booksContainer);
-    }
-});
+        container.appendChild(carouselTrack);
+        carouselContainer.appendChild(container);
+        resultsGrid.appendChild(carouselContainer);
+        
+        CarouselModule.init();
+    };
+
+    return {
+        init,
+        handleSearch,
+        searchBooks
+    };
+})();
