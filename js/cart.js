@@ -75,12 +75,19 @@ export const CartModule = (() => {
         if (!cartItemsContainer) return;
 
         const subtotal = getTotalPrice();
-        const shipping = subtotal > 50 ? 0 : 8;
-        const total = subtotal + 80;
+        const shipping = subtotal > 472.02 ? 0 : 80;
+        const total = subtotal + shipping;
+        
 
         const subtotalElement = document.querySelector('.summary-row .sumrow');
         const totalElement = document.querySelector('.summary-row.total span:last-child');
-        
+        const shippingE = document.querySelector('.summary-row .ship');
+
+        if (shipping === 0) {
+        shippingE.textContent = 'FREE';
+        } else {
+        shippingE.textContent = `$${shipping.toFixed(2)}`;
+        }
         if (subtotalElement) subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
         if (totalElement) totalElement.textContent = `$${total.toFixed(2)}`;
 
@@ -106,8 +113,9 @@ export const CartModule = (() => {
                                 </div>
                             </div>
                         </div>
-                        
                         <p class="item-author">${item.author}</p>
+                        <div class="book-rating">${'<i class="fas fa-star"></i>'.repeat(item.rating)}
+                       </div>
                         
                         <div class="quantity-controls">
                             <button class="quantity-btn minus" data-id="${item.id}">-</button>

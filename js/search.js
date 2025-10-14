@@ -110,8 +110,7 @@ export const SearchModule = (() => {
             const description = book.description.toLowerCase();
 
             if(title.includes(searchText) || author.includes(searchText) || description.includes(searchText)){
-                const bookCard = createBookCard(book);
-                foundBooks.push(bookCard);
+                foundBooks.push(book);
                 uniqueIds.add(book.id);
             }
         });
@@ -137,32 +136,28 @@ export const SearchModule = (() => {
         return bookCard;
     };
 
-    const displaySearchResults = (books) => {
+    const displaySearchResults = (foundBooks) => {
         const resultsGrid = document.getElementById('results-grid');
         resultsGrid.innerHTML = '';
 
-        if(books.length === 0){
+        if(foundBooks.length === 0){
             resultsGrid.innerHTML = '<p class="no-results">No books found. Try another search.</p>';
             return;
         }
 
-        const carouselContainer = document.createElement('div');
-        carouselContainer.className = 'best-seller'; 
-        const container = document.createElement('div');
-        container.className = 'container';
-        
-        const carouselTrack = document.createElement('div');
-        carouselTrack.className = 'carousel-track';
-        
-        books.forEach(bookCard => {
-            carouselTrack.appendChild(bookCard);
-        });
-        
-        container.appendChild(carouselTrack);
-        carouselContainer.appendChild(container);
-        resultsGrid.appendChild(carouselContainer);
-        
-        CarouselModule.init();
+        const booksGrid = document.createElement('div');
+    booksGrid.className = 'search-books-grid';
+    booksGrid.style.display = 'grid';
+    booksGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(250px, 1fr))';
+    booksGrid.style.gap = '20px';
+    booksGrid.style.padding = '20px';
+    
+    foundBooks.forEach(book => {                
+        const bookCard = createBookCard(book);
+        booksGrid.appendChild(bookCard);
+    });
+    
+    resultsGrid.appendChild(booksGrid);
     };
 
     return {

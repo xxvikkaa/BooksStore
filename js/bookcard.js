@@ -8,7 +8,9 @@ export function createBookCard(book) {
             <h3 class="book-title">${book.title}</h3>
             <div class="book-details">
                 <span class="book-author">${book.author} • </span>
-                <span class="book-rating">${'⭐️'.repeat(book.rating)}</span>
+                <div class="book-rating">
+                ${'<i class="fas fa-star"></i>'.repeat(book.rating)}
+            </div>
             </div>
             <p class="book-description">${book.description}</p>
             <button class="add-cart-btn" data-book-id="${book.id}">
