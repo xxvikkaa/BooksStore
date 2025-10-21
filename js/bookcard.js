@@ -18,22 +18,19 @@ export function createBookCard(book) {
     `;
 }
 
-// Добавляем async к функции
-export async function renderBooksToContainer(container) {  // ← ДОБАВИЛИ async
-    const books = await BookAPI.getBooks();  // ← Теперь await работает
+export async function renderBooksToContainer(container) {  
+    const books = await BookAPI.getBooks();  
     container.innerHTML = books.map(book => createBookCard(book)).join('');
 }
 
-// И эту функцию тоже делаем async
-export async function renderAllBooks() {  // ← ДОБАВИЛИ async
+export async function renderAllBooks() {  
     const containers = document.querySelectorAll('.books-grid');
     
-    // Ждем завершения всех рендеров
     for (let container of containers) {
-        await renderBooksToContainer(container);  // ← ДОБАВИЛИ await
+        await renderBooksToContainer(container);  
     }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    renderAllBooks();  // ← Теперь это асинхронная функция
+    renderAllBooks();  
 });
