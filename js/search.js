@@ -1,5 +1,3 @@
-import { CarouselModule } from './carousel.js';
-
 export const SearchModule = (() => {
     let searchInput = null;
     let books = []; 

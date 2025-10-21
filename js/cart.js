@@ -13,7 +13,8 @@ export const CartModule = (() => {
     const getCart = () => [...cart];
     
     const add = (book) => {
-        const existingBook = cart.find(item => item.id === book.id);
+        console.log('Добавляемая книга:', book);
+        const existingBook = cart.find(item => item.id == book.id);
         
         if (existingBook) {
             existingBook.quantity = (existingBook.quantity || 1) + 1;
@@ -27,12 +28,12 @@ export const CartModule = (() => {
     };
 
     const remove = (id) => {
-        cart = cart.filter(item => item.id !== id);
+        cart = cart.filter(item => item.id != id);
         save();
     };
 
     const updateQuantity = (id, change) => {
-        const item = cart.find(item => item.id === id);
+        const item = cart.find(item => item.id == id);
         if (item) {
             const newQuantity = (item.quantity || 1) + change;
             if (newQuantity > 0) {
@@ -51,8 +52,10 @@ export const CartModule = (() => {
 
     const getTotalPrice = () => {
         return cart.reduce((total, item) => {
-            return total + (item.price * (item.quantity || 1));
-        }, 0);
+        const price = parseFloat(item.price) || 0;
+        const quantity = parseInt(item.quantity) || 1;
+        return total + (price * quantity);
+    }, 0);
     };
 
     const updateCartCount = () => {
@@ -70,7 +73,7 @@ export const CartModule = (() => {
         }
     };
 
-    const renderCart = () => {
+    const renderCart = async () => {
         const cartItemsContainer = document.querySelector('.cart-items');
         if (!cartItemsContainer) return;
 
@@ -92,7 +95,7 @@ export const CartModule = (() => {
                 </div>
             `;
         } else {
-            cartItemsContainer.innerHTML = cart.map(item => `
+            cartItemsContainer.innerHTML = await cart.map(item => `
                 <div class="cart-item" data-id="${item.id}">
                     <img src="${item.image}" alt="${item.title}" class="item-image">
                     
@@ -100,7 +103,7 @@ export const CartModule = (() => {
                         <div class="title-price">
                             <h3 class="item-title">${item.title}</h3>
                             <div class="trash-title">
-                                <div class="item-price">$${item.price.toFixed(2)}</div>
+                                <div class="item-price">$${item.price}</div>
                                 <div class="trash" data-id="${item.id}">
                                     <i class="fas fa-trash-can"></i>
                                 </div>
@@ -126,21 +129,21 @@ export const CartModule = (() => {
     const addCartEventListeners = () => {
         document.querySelectorAll('.trash').forEach(button => {
             button.addEventListener('click', (e) => {
-                const id = parseInt(e.currentTarget.dataset.id);
+                const id = e.currentTarget.dataset.id;
                 remove(id);
             });
         });
 
         document.querySelectorAll('.quantity-btn.plus').forEach(button => {
             button.addEventListener('click', (e) => {
-                const id = parseInt(e.currentTarget.dataset.id);
+                const id = e.currentTarget.dataset.id;
                 updateQuantity(id, 1);
             });
         });
 
         document.querySelectorAll('.quantity-btn.minus').forEach(button => {
             button.addEventListener('click', (e) => {
-                const id = parseInt(e.currentTarget.dataset.id);
+                const id = e.currentTarget.dataset.id;
                 updateQuantity(id, -1);
             });
         });

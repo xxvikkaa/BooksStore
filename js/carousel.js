@@ -1,23 +1,24 @@
-import { DataModule } from './data.js';
+import { BookAPI } from './api.js';
 import { createBookCard } from './bookcard.js';
 
 
 export const CarouselModule = (() => {
-    const init = () => {
-        setupCarousels();
+    const init = async () => {
+        await setupCarousels();
     };
     
-    const setupCarousels = () => {
+    const setupCarousels = async () => {
         const containers = document.querySelectorAll('.best-seller .container');
         
+        const books = await BookAPI.getBooks(); 
+        console.log(' Книги для карусели:', books.length);
+        
         containers.forEach(container => {
-            setupSingleCarousel(container);
+            setupSingleCarousel(container, books);
         });
     };
     
-    const setupSingleCarousel = (container) => {
-        const books = DataModule.getBooks();
-        
+    const setupSingleCarousel = (container, books) => {        
         let track = container.querySelector('.carousel-track');
         if (!track) {
             track = document.createElement('div');

@@ -1,4 +1,4 @@
-import { DataModule } from './data.js';
+import { BookAPI } from './api.js';
 
 //создание карточки одной книги
 export function createBookCard(book) {
@@ -18,18 +18,22 @@ export function createBookCard(book) {
     `;
 }
 
-export function renderBooksToContainer(container) {
-    const books = DataModule.getBooks();
+// Добавляем async к функции
+export async function renderBooksToContainer(container) {  // ← ДОБАВИЛИ async
+    const books = await BookAPI.getBooks();  // ← Теперь await работает
     container.innerHTML = books.map(book => createBookCard(book)).join('');
 }
 
-export function renderAllBooks() {
+// И эту функцию тоже делаем async
+export async function renderAllBooks() {  // ← ДОБАВИЛИ async
     const containers = document.querySelectorAll('.books-grid');
-    containers.forEach(container => {
-        renderBooksToContainer(container);
-    });
+    
+    // Ждем завершения всех рендеров
+    for (let container of containers) {
+        await renderBooksToContainer(container);  // ← ДОБАВИЛИ await
+    }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    renderAllBooks();
+    renderAllBooks();  // ← Теперь это асинхронная функция
 });
