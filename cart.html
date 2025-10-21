@@ -21,7 +21,10 @@
                         <li><a href="explore.html">EXPLORE</a></li>
                         <li><a href="#">SHOP</a></li>
                         <li><a href="#">SELL YOUR BOOK</a></li>
-                        <li class="cart"><a href="cart.html"><img src="images/cart.svg" alt=""></a></li> 
+                        <li class="cart-countt">
+                        <a class="cart" href="cart.html"><i class="fas fa-shopping-cart"></i></a> 
+                        <span class="count-iconn"></span>
+                        </li> 
                      </ul>
                 </nav>
         </header>   
@@ -35,14 +38,18 @@
         <div class="cart-items-column">
            
             <div class="cart-items">
-                <!-- Item 1 -->
+                <!-- Товары будут добавляться  через JS -->
+                <!-- Item 1 
                 <div class="cart-item">
                     <img src="images/b1.svg" alt="Mystery of the Lost Island" class="item-image">
                     
                     <div class="item-details">
                     <div class="title-price">
                         <h3 class="item-title">Mystery of the Lost Island</h3>
-                        <div class="item-price">$14.99</div>
+                        <div class="trash-title">
+                            <div class="item-price">$14.99</div>
+                            <div class="trash"><i class="fas fa-trash-can"></i></div>
+                        </div>
                     </div>
                         <p class="item-author">Jane Smith</p>
                         <span class="book-rating" data-rating="4">
@@ -56,13 +63,16 @@
                     </div>
                 </div>
 
-                <!-- Item 2 -->
+                 Item 2 
                 <div class="cart-item">
                     <img src="images/b2.svg" alt="Cooking Made Easy" class="item-image">
                     <div class="item-details">
                         <div class="title-price">
                         <h3 class="item-title">Cooking Made Easy</h3>
-                        <div class="item-price">$9.99</div>
+                        <div class="trash-title">
+                            <div class="item-price">$9.99</div>
+                            <div class="trash"><i class="fas fa-trash-can"></i></div>
+                        </div>
                     </div>
                     
                         <p class="item-author">Emily Clark</p>
@@ -75,7 +85,7 @@
                         </span>
                         
                     </div>
-                </div>
+                </div>-->
             </div>
         </div>
 
@@ -86,12 +96,12 @@
                 
                 <div class="summary-row">
                     <span>Subtotal</span>
-                    <span>$24.98</span>
+                    <span class="sumrow">0</span>
                 </div>
                 
                 <div class="summary-row">
                     <span>Shipping</span>
-                    <span>$80.00</span>
+                    <span class="ship">80.00</span>
                 </div>
                 
                 <div class="shipping-note">
@@ -100,7 +110,7 @@
                 
                 <div class="summary-row total">
                     <span>Total</span>
-                    <span>$104.98</span>
+                    <span class="sumtot">0</span>
                 </div>
                 
                 <button class="checkout-btn">Proceed to Checkout</button>
@@ -161,6 +171,7 @@
         <p>© 2025 Books. All rights reserved. </p>
     </div>
 </footer>
+<script type="module" src="js/main.js"></script>
 
 </body>
 
