@@ -1,4 +1,4 @@
-import { DataModule } from './data.js';
+import { BookAPI } from './api.js';
 
 //создание карточки одной книги
 export function createBookCard(book) {
@@ -20,18 +20,19 @@ export function createBookCard(book) {
     `;
 }
 
-export function renderBooksToContainer(container) {
-    const books = DataModule.getBooks();
+export async function renderBooksToContainer(container) {  
+    const books = await BookAPI.getBooks();  
     container.innerHTML = books.map(book => createBookCard(book)).join('');
 }
 
-export function renderAllBooks() {
+export async function renderAllBooks() {  
     const containers = document.querySelectorAll('.books-grid');
-    containers.forEach(container => {
-        renderBooksToContainer(container);
-    });
+    
+    for (let container of containers) {
+        await renderBooksToContainer(container);  
+    }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    renderAllBooks();
+    renderAllBooks();  
 });

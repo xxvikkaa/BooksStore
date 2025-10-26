@@ -1,5 +1,5 @@
 export const DataModule = (() => {
-    const books = [
+    /*const books = [
         {
             id: 1,
             title: "Cooking Made Easy",
@@ -51,5 +51,5 @@ export const DataModule = (() => {
 
     return {
         getBooks
-    };
+    };*/
 })();
