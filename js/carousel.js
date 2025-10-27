@@ -1,6 +1,6 @@
 import { BookAPI } from './api.js';
 import { createBookCard } from './bookcard.js';
-
+import { SELECTORS } from './const.js';
 
 export const CarouselModule = (() => {
     const init = async () => {
@@ -8,10 +8,9 @@ export const CarouselModule = (() => {
     };
     
     const setupCarousels = async () => {
-        const containers = document.querySelectorAll('.best-seller .container');
+        const containers = document.querySelectorAll(SELECTORS.BEST_CONT);
         
         const books = await BookAPI.getBooks(); 
-        console.log(' Книги для карусели:', books.length);
         
         containers.forEach(container => {
             setupSingleCarousel(container, books);
@@ -19,7 +18,7 @@ export const CarouselModule = (() => {
     };
     
     const setupSingleCarousel = (container, books) => {        
-        let track = container.querySelector('.carousel-track');
+        let track = container.querySelector(SELECTORS.TRACK);
         if (!track) {
             track = document.createElement('div');
             track.className = 'carousel-track';
@@ -28,7 +27,7 @@ export const CarouselModule = (() => {
         
         track.innerHTML = books.map(book => createBookCard(book)).join('');
         
-        const slides = track.querySelectorAll('.book-card');
+        const slides = track.querySelectorAll(SELECTORS.BOOK_CARD);
         let currentGroup = 0;
         let cardsPerView = calculateCardsPerView();
         

@@ -1,6 +1,13 @@
 
+:root{
+    --textcol:#1C2024;
+    --bg:#E9D5FF;
+    --padding:60px;
+    --fonth1:24px;
+    --fontsection:36px;
+}
 header{
-   background-color: #E9D5FF;
+   background-color: var(--bg);
 }
 /*заголовок1*/
 
@@ -14,7 +21,7 @@ header{
 .wrapper {
     max-width: 100%; 
     margin: 0 auto; 
-    background-color:#E9D5FF;
+    background-color:var(--bg);
     width: 100%;
     overflow: hidden;
 }
@@ -34,17 +41,17 @@ header{
 .header-title{
     flex: 1;
     width: 550px;
-    padding-left: 60px;
+    padding-left: var(--padding);
     padding-top: 70px;
     text-align: left;
 }
 
 .header-title h1{
    
-  font-size: 24px;
+  font-size: var(--fonth1);
   font-weight: bold;
   background-clip: text;
-  color: #1C2024;
+  color: var(--textcol);
   display: inline-block;
   margin-bottom: 0px;
     line-height: 1.2;
@@ -53,7 +60,7 @@ header{
 .head img{
     width: 300px;
     height: auto;
-    padding-right: 60px;    
+    padding-right: var(--padding);    
 }
 
 .best-seller .container {
@@ -64,14 +71,46 @@ header{
 
 .section-title {
     text-align: center;      
-    font-size: 36px;          
+    font-size: var(--fontsection);          
     font-weight: bold;        
-    color: #1C2024;           
+    color: var(--textcol);           
     margin-bottom: 60px;      
 }
 
 
+@media (max-width: 1024px) {
+    
+}
 
+@media (max-width: 768px) {
+    .head{
+        padding-top:10px;
+        min-height:200px;
+    }
+    .header-title{
+        padding-left:var(--padding);
+        padding-top:50px;
+    }
+    .head img{
+        display:none;
+    }   
+}
+
+@media (max-width: 480px) {
+    .head{
+        padding-top: 30px;
+        min-height: 200px;
+    }
+    .header-title{
+        padding-left:10px;
+        padding-right:10px;
+        padding-top:0px;
+        text-align:center;
+    }
+   .head img{
+       display:none;
+   }
+}
 
 
 

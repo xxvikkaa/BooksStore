@@ -1,3 +1,6 @@
+import { createBookCard } from "./bookcard.js";
+import { SELECTORS } from "./const.js";
+
 export const SearchModule = (() => {
     let searchInput = null;
     let books = []; 
@@ -9,10 +12,10 @@ export const SearchModule = (() => {
 
 
     const setupSearch = () => {
-        searchInput = document.querySelector('.search-input');
+        searchInput = document.querySelector(SELECTORS.SEARCH_INPUT);
         
         createResultsContainer();
-        document.getElementById('search-result').style.display = 'none';
+        document.querySelector(SELECTORS.SEARCH_RESULT).style.display = 'none';
         if (searchInput) {
             const debouncedHandleSearch = debounce(function(value) {
                 handleSearch(value);
@@ -40,11 +43,11 @@ export const SearchModule = (() => {
         
 
     const setupBackButton = () => {
-        const backButton = document.getElementById('back-to-main');
+        const backButton = document.querySelector(SELECTORS.BACK_TO_MAIN);
         if (backButton) {
             backButton.addEventListener('click', function() {
-                document.getElementById('main-content').style.display = 'block';
-                document.getElementById('search-result').style.display = 'none';
+                document.querySelector(SELECTORS.MAIN_CONTENT).style.display = 'block';
+                document.querySelector(SELECTORS.SEARCH_RESULT).style.display = 'none';
                 if (searchInput) {
                     searchInput.value = ''; 
                 }
@@ -53,7 +56,7 @@ export const SearchModule = (() => {
     };
 
     const createResultsContainer = () => {
-        if(document.getElementById('search-result')){
+        if(document.querySelector(SELECTORS.SEARCH_RESULT)){
             return;
         }
          
@@ -70,27 +73,30 @@ export const SearchModule = (() => {
             <!-- найденные книги -->
         </div>
         `;
-        const footer = document.querySelector('.footer');
+        const footer = document.querySelector(SELECTORS.FOOTER);
         document.body.insertBefore(searchResult, footer);
     };
 
     const handleSearch = (searchTerm) => {
-        const mainContent = document.getElementById('main-content');
+        const mainContent = document.querySelector(SELECTORS.MAIN_CONTENT);
 
         if(!searchTerm.trim()){
             mainContent.style.display='block';
-            const searchResult = document.getElementById('search-result');
+            const searchResult = document.querySelector(SELECTORS.SEARCH_RESULT);
             if (searchResult) {
                 searchResult.style.display = 'none';
             }
             return;
-        }
 
-        const foundBooks = searchBooks(searchTerm);
+       
+        }
         createResultsContainer();
-        document.getElementById('search-result').style.display = 'block';
+        document.querySelector(SELECTORS.SEARCH_RESULT).style.display='block';
         mainContent.style.display = 'none';
-        displaySearchResults(foundBooks);
+
+        document.querySelector(SELECTORS.RESULTS_GRID).innerHTML = '<div class="loading-books">Searching...</div>';
+        const foundBooks = searchBooks(searchTerm);
+        displaySearchResults(foundBooks); 
     };
 
     const searchBooks = (searchTerm) => {
@@ -116,26 +122,8 @@ export const SearchModule = (() => {
         return foundBooks;
     };
 
-    const createBookCard = (book) => {
-        const bookCard = document.createElement('div');
-        bookCard.className = 'book-card';
-        bookCard.innerHTML = `
-            <img src="${book.image}" alt="${book.title}" class="book-image">
-            <h3 class="book-title">${book.title}</h3>
-            <div class="book-details">
-                <span class="book-author">${book.author} • </span>
-                <span class="book-rating">${'⭐️'.repeat(book.rating)}</span>
-            </div>
-            <p class="book-description">${book.description}</p>
-            <button class="add-cart-btn" data-book-id="${book.id}">
-                <i class="fas fa-shopping-cart"></i>Add To Cart
-            </button>
-        `;
-        return bookCard;
-    };
-
     const displaySearchResults = (foundBooks) => {
-        const resultsGrid = document.getElementById('results-grid');
+        const resultsGrid = document.querySelector(SELECTORS.RESULTS_GRID);
         resultsGrid.innerHTML = '';
 
         if(foundBooks.length === 0){
@@ -143,17 +131,14 @@ export const SearchModule = (() => {
             return;
         }
 
-        const booksGrid = document.createElement('div');
+    const booksGrid = document.createElement('div');
     booksGrid.className = 'search-books-grid';
     booksGrid.style.display = 'grid';
     booksGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(250px, 1fr))';
     booksGrid.style.gap = '20px';
     booksGrid.style.padding = '20px';
     
-    foundBooks.forEach(book => {                
-        const bookCard = createBookCard(book);
-        booksGrid.appendChild(bookCard);
-    });
+    booksGrid.innerHTML = foundBooks.map(book => createBookCard(book)).join('');
     
     resultsGrid.appendChild(booksGrid);
     };
