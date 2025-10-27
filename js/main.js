@@ -29,9 +29,7 @@ async function addAddToCartListeners(books) {
             if (book) {
                 CartModule.add(book);
                 
-                showAddToCartAnimation(button);
             }
         }
     });
 }
-

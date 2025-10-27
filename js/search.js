@@ -7,7 +7,6 @@ export const SearchModule = (() => {
         setupSearch();
     };
 
-
     const setupSearch = () => {
         searchInput = document.querySelector('.search-input');
         
@@ -25,19 +24,14 @@ export const SearchModule = (() => {
         
         setupBackButton();
     };
+
     const debounce = (func, delay) => {
         let timeoutId;
-        
         return function(...args) {
             clearTimeout(timeoutId);
-            timeoutId = setTimeout(() => {
-                func.apply(this, args);
-            }, delay);
+            timeoutId = setTimeout(() => func.apply(this, args), delay);
         };
     };
-        
-        
-        
 
     const setupBackButton = () => {
         const backButton = document.getElementById('back-to-main');
@@ -53,22 +47,17 @@ export const SearchModule = (() => {
     };
 
     const createResultsContainer = () => {
-        if(document.getElementById('search-result')){
-            return;
-        }
+        if(document.getElementById('search-result')) return;
          
         const searchResult = document.createElement('div');
         searchResult.id ='search-result';
         searchResult.className='search-result-cont';
-
         searchResult.innerHTML=`
-        <div class="search-header">
-            <button id="back-to-main" class="back-button">← Back to main page</button>
-            <h2>Search Results</h2>
-        </div>
-        <div class="results-grid" id="results-grid">
-            <!-- найденные книги -->
-        </div>
+            <div class="search-header">
+                <button id="back-to-main" class="back-button">← Back to main page</button>
+                <h2>Search Results</h2>
+            </div>
+            <div class="results-grid" id="results-grid"></div>
         `;
         const footer = document.querySelector('.footer');
         document.body.insertBefore(searchResult, footer);
@@ -76,20 +65,18 @@ export const SearchModule = (() => {
 
     const handleSearch = (searchTerm) => {
         const mainContent = document.getElementById('main-content');
+        const searchResult = document.getElementById('search-result');
 
         if(!searchTerm.trim()){
-            mainContent.style.display='block';
-            const searchResult = document.getElementById('search-result');
-            if (searchResult) {
-                searchResult.style.display = 'none';
-            }
+            if (mainContent) mainContent.style.display = 'block';
+            if (searchResult) searchResult.style.display = 'none';
             return;
         }
 
         const foundBooks = searchBooks(searchTerm);
         createResultsContainer();
-        document.getElementById('search-result').style.display = 'block';
-        mainContent.style.display = 'none';
+        if (searchResult) searchResult.style.display = 'block';
+        if (mainContent) mainContent.style.display = 'none';
         displaySearchResults(foundBooks);
     };
 
@@ -99,17 +86,14 @@ export const SearchModule = (() => {
         const uniqueIds = new Set();
 
         books.forEach(book => {
-            if (uniqueIds.has(book.id)) {
-                return;
-            }
+            if (uniqueIds.has(book.id)) return;
 
             const title = book.title.toLowerCase();
             const author = book.author.toLowerCase();
             const description = book.description.toLowerCase();
 
             if(title.includes(searchText) || author.includes(searchText) || description.includes(searchText)){
-                const bookCard = createBookCard(book);
-                foundBooks.push(bookCard);
+                foundBooks.push(book);
                 uniqueIds.add(book.id);
             }
         });
@@ -118,25 +102,26 @@ export const SearchModule = (() => {
     };
 
     const createBookCard = (book) => {
-        const bookCard = document.createElement('div');
-        bookCard.className = 'book-card';
-        bookCard.innerHTML = `
-            <img src="${book.image}" alt="${book.title}" class="book-image">
-            <h3 class="book-title">${book.title}</h3>
-            <div class="book-details">
-                <span class="book-author">${book.author} • </span>
-                <span class="book-rating">${'⭐️'.repeat(book.rating)}</span>
+        return `
+            <div class="book-card">
+                <img src="${book.image}" alt="${book.title}" class="book-image">
+                <h3 class="book-title">${book.title}</h3>
+                <div class="book-details">
+                    <span class="book-author">${book.author} • </span>
+                    <span class="book-rating">${'<i class="fas fa-star"></i>'.repeat(book.rating)}</span>
+                </div>
+                <p class="book-description">${book.description}</p>
+                <button class="add-cart-btn" data-book-id="${book.id}">
+                    <i class="fas fa-shopping-cart"></i>Add To Cart
+                </button>
             </div>
-            <p class="book-description">${book.description}</p>
-            <button class="add-cart-btn" data-book-id="${book.id}">
-                <i class="fas fa-shopping-cart"></i>Add To Cart
-            </button>
         `;
-        return bookCard;
     };
 
     const displaySearchResults = (books) => {
         const resultsGrid = document.getElementById('results-grid');
+        if (!resultsGrid) return;
+
         resultsGrid.innerHTML = '';
 
         if(books.length === 0){
@@ -144,23 +129,15 @@ export const SearchModule = (() => {
             return;
         }
 
-        const carouselContainer = document.createElement('div');
-        carouselContainer.className = 'best-seller'; 
-        const container = document.createElement('div');
-        container.className = 'container';
+        const booksGrid = document.createElement('div');
+        booksGrid.className = 'search-books-grid';
         
-        const carouselTrack = document.createElement('div');
-        carouselTrack.className = 'carousel-track';
-        
-        books.forEach(bookCard => {
-            carouselTrack.appendChild(bookCard);
+        books.forEach(book => {
+            const bookCardHTML = createBookCard(book);
+            booksGrid.innerHTML += bookCardHTML;
         });
         
-        container.appendChild(carouselTrack);
-        carouselContainer.appendChild(container);
-        resultsGrid.appendChild(carouselContainer);
-        
-        CarouselModule.init();
+        resultsGrid.appendChild(booksGrid);
     };
 
     return {

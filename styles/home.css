@@ -1,7 +1,12 @@
 :root{
     --accent: #6366F1;
     --fontcolor: #1E1B4B;
+    --bannertext:#1C2024;
     --bg:#E4E4E7;
+    --fontsize:15px;
+    --border-radius: 8px;
+    --fixpadding:60px;
+    --paddingbutton:12px 25px;
 }
 /*заголовок1*/
 .head{
@@ -20,8 +25,8 @@ header{
     background-color: var(--bg);
     width: 100%;
     overflow: hidden;
-       height: 630px;
-       padding-bottom: 100px;
+    height: 630px;
+    padding-bottom: 100px;
 
 }
 
@@ -32,8 +37,8 @@ header{
    gap: 200px;
    display: flex;
   flex-wrap: wrap;
-  padding-left: 60px;
-  padding-right: 60px;
+  padding-left: var(--fixpadding);
+  padding-right: var(--fixpadding);
   overflow: hidden;
 }
 
@@ -55,7 +60,7 @@ header{
 }
 
 .header-title p{
-  font-size: 16px;
+  font-size: var(--fontsize);
   line-height: 24px;
   font-weight: 400;
   padding-top: 20px;
@@ -72,14 +77,13 @@ header{
     border-radius: 18px; 
     width: 240px;
     height: 320px;
-    
+    transition: transform 0.3s ease;
 }
 
-
-
-
-
-
+.head img:hover {
+    transform: scale(1.05);
+     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
 
 /*поиск*/
 .search-box {
@@ -92,8 +96,8 @@ header{
     width: 100%;
     padding: 12px 20px 12px 45px; 
     border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 16px;
+    border-radius: var(--border-radius);
+    font-size: var(--fontsize);
 }
 
 .search-icon {
@@ -118,7 +122,7 @@ header{
     text-align: center;      
     font-size: 36px;          
     font-weight: bold;        
-    color: #1C2024;           
+    color: var(--bannertext);           
     margin-bottom: 60px;      
 }
 
@@ -140,13 +144,14 @@ header{
 
 .banner-image {
     flex: 1;
-    padding: 0px 60px;
-    min-width: 300px;  
-    min-height: 300px; 
+    padding-left: var(--fixpadding);
+    padding-right: var(--fixpadding);
+    min-width: 100px;  
+    min-height: 100px; 
 }
 
 .banner-text {
-    flex: 1.5;
+    flex: 1;
     font-size: 32px;
 }
 
@@ -159,23 +164,25 @@ header{
 }
 
 .banner-text p{
-  color: #1C2024;
-  font-size: 16px;
+  color: var(--bannertext);
+  font-size: var(--fontcolor);
   margin-bottom: 30px;
 }
 
-.banner-text button{
+.banner-text .button{
+    font-size: 20px;
+    text-decoration: none;
     text-align: center;
     background: var(--accent);               
     color: white;                     
     border: none;                     
-    padding: 12px 25px;                
-    border-radius: 6px;               
+    padding: var(--paddingbutton);                
+    border-radius: var(--border-radius);               
     font-weight: 100;                  
     transition: background 0.3s; 
 }
 
-.banner-text button:hover{
+.banner-text .button:hover{
     background: var(--fontcolor); 
 }
 
@@ -188,21 +195,21 @@ header{
 }
 
 .stat-item .stat-number{
-    color:#1C2024;
+    color:var(--bannertext);
     font-size: 24px;
     font-weight: bold;
 }
 
 .stat-item .stat-label{
-    color:#1C2024;
-    font-size: 16px;
+    color:var(--bannertext);
+    font-size: var(--fontsize);
 }
  /*banner2*/
  .banner2-content {
     display: flex;
     align-items: center;    
     justify-content: space-between; 
-    padding-right: 60px;
+    padding-right: var(--fixpadding);
 }
  .banner2{
     background-color: #FEF9C3;
@@ -212,12 +219,12 @@ header{
 
  .banner2-text .tit {
     font-size: 24px;
-    color: #1C2024;
+    color: var(--bannertext);
     margin-bottom: 20px;
  }
 
  .banner2-text {
-    padding-left: 60px;
+    padding-left: var(--fixpadding);
     text-align: left;
  }
 
@@ -228,18 +235,39 @@ header{
     width: 250px;
  }
 
- .banner2-text button{
+ .banner2-text .but{
+    text-decoration: none;
     text-align: center;
     background: var(--accent);               
     color: white;                     
     border: none;                     
-    padding: 12px 25px;                
-    border-radius: 6px;               
+    padding: var(--paddingbutton);                
+    border-radius: var(--border-radius);               
     font-weight: 100;                  
     transition: background 0.3s; 
 }
 
-.banner2-text button:hover{
-    background:#1E1B4B; 
+.banner2-text .but:hover{
+    background:var(--fontcolor); 
 }
 
+
+@media (max-width: 768px) {
+    .head{
+        padding-top:10px;
+    }
+
+    .header-title h1{
+        padding-bottom:0px;
+    }
+    .header-title p{
+        padding-bottom:0px;
+    }
+
+    .banner-content{
+        display:block;
+    }
+    .banner-image{
+        display:none;
+    }
+}
