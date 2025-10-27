@@ -1,6 +1,5 @@
 import { BookAPI } from './api.js';
 
-//создание карточки одной книги
 export function createBookCard(book) {
     return `
         <li class="book-card">
@@ -19,7 +18,7 @@ export function createBookCard(book) {
         </li>
     `;
 }
-
+/*
 export async function renderBooksToContainer(container) {  
     const books = await BookAPI.getBooks();  
     container.innerHTML = books.map(book => createBookCard(book)).join('');
@@ -35,4 +34,4 @@ export async function renderAllBooks() {
 
 document.addEventListener('DOMContentLoaded', function() {
     renderAllBooks();  
-});
+});*/

@@ -2,69 +2,48 @@
 :root{
     --accent: #6366F1;
     --fontcolor: #1E1B4B;
+    --fontsize:15px;
+    --border-radius: 8px;
+    --fixpadding:60px;
+    
 }
 
-
 *{
-        margin:0;
-        padding:0;
-        box-sizing: border-box;
-       }
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+       
+img {
+    max-width: 100%;
+    height: auto;    
+    display: block;
+}   
+
+body {        
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}   
 
 .logo-link {
     text-decoration: none;
-    color: inherit;
+    color: var(--fontcolor);
     display: inline-block;
+    font-size: 24px;
+    font-weight: 700;
 }
 
 .logo-link:hover .logo {
     color: var(--accent); 
     transition: color 0.3s ease;
+}             
+
+header {
+    display: block; 
+    width: 100%;
+    padding: 0px 0px;
+    margin-top: 40px;
+    z-index: 1000;                   
 }
-
-.search-icon{
-    color:#0007149F;
-     padding-bottom:22px;
-}
-       
-
-       
-       
-        body {
-            
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        
-
-        img {
-            max-width: 100%;
-            height: auto;    
-            display: block;
-        }
-
-
-
-        
-
-        header {
-            position: fixed;
-            display: block; 
-            width: 100%;
-            padding: 0px 0px;
-           margin-top: 40px;
-           z-index: 1000;
-           
-        }
-
-    
-        
-        header .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--fontcolor); 
-        }
-
         
 /*поиск*/
 .search-box {
@@ -77,8 +56,8 @@
     width: 100%;
     padding: 12px 20px 12px 45px; 
     border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 16px;
+    border-radius: var(--border-radius);
+    font-size: var(--fontsize);
 }
 
 .search-icon {
@@ -89,99 +68,70 @@
     width: 20px;
     height: 20px;
 }
-/*menu*/
-        .cart img {
-         width: 38px;
-         height: 38px;
-        }
+/*menu*/ 
+.wrapper .container {
+    max-width: 100%; 
+    width: 100%;
+    margin: 0 auto;
+    padding-top:15px;
+    padding-left: var(--fixpadding);
+    padding-right: var(--fixpadding);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;    
+}
 
-         
+.nav{
+    width: auto;
+}
         
-        .wrapper .container {
-            max-width: 100%; 
-            width: 100%;
-            margin: 0 auto;
-            padding-top:15px;
-            padding-left: 60px;
-            padding-right: 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+.nav a {
+    color: var(--fontcolor);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: var(--fontsize);
+}
+
+header nav {
+    float: right;
+    width: 50%;
+}
+
+header nav ul{
+    list-style: none;
+    display:flex;
+    justify-content: space-between;
+    gap: 30px;        
+}
+
+header nav ul li{
+    display: inline-block;
+}
+
+header nav ul li a{
+    color:var(--fontcolor);
+    font-weight: 38px; 
+    font-size: var(--fontsize);
+}
         
-        }
+header nav ul li a:hover{
+    border-bottom: 1.8px solid var(--accent); 
+}
 
-        .nav{
-            width: auto;
-        }
-        
-        .nav a {
-            color: var(--fontcolor);
-            text-decoration: none;
-            font-weight: 400;
-            font-size: 15px;
-           
-        }
-
-        header nav {
-            float: right;
-            width: 50%;
-        }
-
-        header nav ul{
-            list-style: none;
-            display:flex;
-            justify-content: space-between;
-            gap: 30px;
-        
-        }
-
-        .trash:hover{
-            color: var(--accent);
-
-        }
-
-        header nav ul li{
-            display: inline-block;
-            padding-top: 9px;
-        }
-
-        header nav ul li a{
-            color:var(--fontcolor);
-           font-weight: 38px; 
-           font-size: 18px;
-        }
-        
-        header nav ul li a:hover{
-            border-bottom: 1.8px solid var(--accent); 
-        }
-
-       .cart a:hover {
-        transform: scale(1.1);
-       }
        
-    .count-iconn {
-    /*position: absolute;
-    top: -5px;
-    right: -5px;
-    background: red;
-    color: white;
-    border-radius: 50%;
-    width: 18px;
-    height: 18px;*/
-    font-size: 18px;
-    /*display: flex;
-    align-items: center;
-    justify-content: center;*/
-    }
+.count-iconn {
+    font-size: var(--fontsize);
+}
 
-       /*футер*/
-    .footer {
+   /*футер*/
+.footer {
+    
     background: black;
     color: white;
     padding: 60px 0 30px;
-    padding-left: 60px;
-    padding-right: 60px;
-    }
+    padding-left: var(--fixpadding);
+    padding-right: var(--fixpadding);
+}
 
 .footer-container{
     max-width: 100%;
@@ -262,8 +212,6 @@
     flex-wrap: nowrap;
 }
 
-
-
 .footer-bottom {
     text-align: center;
     margin-top: 60px;
@@ -273,138 +221,16 @@
     font-size: 14px;
 }
 
-
-@media (max-width: 768px) {
-    .wrapper .container {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
-    
-    header nav ul {
-        justify-content: center;
-        gap: 15px;
-    }
-    
-    header nav ul li {
-        margin: 0 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    header nav ul {
-        flex-direction: column;
-        gap: 10px;
-    }
-    
-    header nav ul li {
-        margin: 5px 0;
-    }
-    
-    .search-box {
-        max-width: 100%; 
-    }
-}
-
 .payment-methods {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap; /* Добавить перенос */
-    gap: 10px; /* Добавить отступы между картами */
+    flex-wrap: wrap; 
+    gap: 10px; 
 }
 
-@media (max-width: 768px) {
-    .footer-container {
-        flex-direction: column;
-        gap: 30px;
-        text-align: center;
-    }
-    
-    .payment-methods {
-        justify-content: center;
-    }
-}
-
-@media (max-width: 768px) {
-    .wrapper {
-     padding-top: 0px;
-    }
-    
-    header {
-        padding: 30px 0;
-        margin-top: 20px;
-    }
-    
-    .cart img {
-        width: 32px;
-        height: 32px;
-    }
-}
-
-@media (max-width: 480px) {
-    .wrapper {
-    
-        padding-top: 0px;
-    }
-    
-    header {
-        padding: 20px 0;
-        margin-top: 15px;
-    }
-    
-    .search-input {
-        font-size: 14px;
-        padding: 10px 15px 10px 35px;
-    }
-    
-    .search-icon {
-        left: 10px;
-        width: 16px;
-        height: 16px;
-    }
-}
-/* Адаптивность для планшетов */
-@media (max-width: 1024px) {
-    .books-grid {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 15px;
-    }
-    
-    .book-card {
-        max-width: 250px;
-    }
-}
-
-/* Адаптивность для мобильных */
-@media (max-width: 768px) {
-    .books-grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшетах */
-        gap: 15px;
-    }
-    
-    .book-card {
-        max-width: 100%;
-    }
-}
-
-/* Адаптивность для маленьких телефонов */
-@media (max-width: 480px) {
-    .books-grid {
-        grid-template-columns: 1fr; /* 1 колонка - столбик */
-        gap: 20px;
-        justify-items: center;
-    }
-    
-    .book-card {
-        max-width: 300px; /* Фиксированная ширина для центрирования */
-        width: 100%;
-    }
-}
 /*карточки*/
-
 .books-grid {
-        padding-left: 100px;
-
+    padding-left: 100px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 40px;
@@ -415,7 +241,7 @@
    width: 100%;
     height: 200px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: var(--border-radius);
     margin-bottom: 15px;
 }
 
@@ -432,7 +258,7 @@
     flex-direction: column;
     height: 100%; 
     width: 100%;
-    max-width: 280px; /* Фиксированная максимальная ширина */
+    max-width: 280px; 
     display: flex;
     flex-direction: column;
 
@@ -462,7 +288,7 @@
     align-items: center;
     gap: 8px;
     color:#84CC16;                       
-    font-size: 14px;                   
+    font-size: var(--fontsize);                   
 }
 
 .book-description {
@@ -480,7 +306,7 @@
     color: white;                     
     border: none;                     
     padding: 12px 65px;                
-    border-radius: 6px;               
+    border-radius: var(--border-radius);               
     font-weight: 600;                  
     transition: background 0.3s; 
     margin: 0 auto;
@@ -514,30 +340,6 @@
 .add-cart-btn:hover {
     background:var(--accent);               
 }
-/*стили для точек */
-.carousel-dots {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.carousel-dot {
-    background: none;
-    border: none;
-    font-size: 24px;
-    color: #ddd;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.carousel-dot.active {
-    color: var(--accent);
-}
-
-.carousel-dot:hover {
-    color: var(--accent);
-}
 
 .carousel-track {
     display: flex;
@@ -545,7 +347,7 @@
 }
 
 .search-result-cont {
-    padding-left: 60px;
+    padding-left: var(--fixpadding);
     padding-top: 10px;
     max-width: 1400px;
     margin: 0 auto;
@@ -566,7 +368,7 @@
     color: white;
     border: none;
     padding: 10px 15px;
-    border-radius: 5px;
+    border-radius: var(--border-radius);
     cursor: pointer;
 }
 
@@ -576,7 +378,7 @@
 
 .no-results {
     text-align: center;
-    font-size: 18px;
+    font-size: var(--fontsize);
     color: #666;
     margin: 50px 0;
 }
@@ -586,73 +388,25 @@
     color: #666;
 }
 
-
-
-
-.quantity-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 10px 0;
-}
-
-.quantity-btn {
-    width: 30px;
-    height: 30px;
-    border: 1px solid #ddd;
-    background: white;
-    border-radius: 3px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.quantity-btn:hover {
-    background: #f8f9fa;
-    border-color: #007bff;
-}
-
-.quantity {
-    font-weight: bold;
-    min-width: 30px;
-    text-align: center;
-}
-
-
-.empty-cart {
-    text-align: center;
-    padding: 40px;
-}
-
 .continue-shopping {
     display: inline-block;
     padding: 10px 20px;
     background-color: #007bff;
     color: white;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: var(--border-radius);
 }
 
 .search-result-cont{
     position: relative;
     overflow: hidden;
 }
-/* Контейнер карусели */
+
 .best-seller .container {
     position: relative;
     overflow: hidden;
 }
 
-/* Дорожка с книгами */
-.carousel-track {
-    display: flex;
-    gap: 20px;
-}
-
-
-
-/* Кнопки навигации */
 
 .carousel-prev,
 .carousel-next {
@@ -662,10 +416,10 @@
     background: rgba(0, 0, 0, 0.7);
     color: white;
     border: none;
-    width: 40px;
-    height: 40px;
+    width: 35px;
+    height: 35px;
     border-radius: 50%;
-    font-size: 20px;
+    font-size: var(--fontsize);
     cursor: pointer;
     z-index: 10;
     transition: background 0.3s;
@@ -681,10 +435,114 @@
     right: 10px;
 }
 
-.carousel-prev[style*="display: none"],
-.carousel-next[style*="display: none"] {
-    display: none !important;
+.loading-books {
+    text-align: center;
+    padding: 60px;
+    font-size: 18px;
+    color: #666;
 }
+@media (max-width: 1024px) {
+    .books-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+    }
+    
+    .book-card {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .wrapper {
+     padding-top: 0px;
+    }
+    
+    header {
+        padding: 30px 0;
+        margin-top: 20px;
+    }
+
+    .wrapper .container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    header nav ul {
+        justify-content: center;
+        gap: 15px;
+    }
+
+     .footer-container {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .payment-methods {
+        justify-content: center;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 15px;
+    }
+    
+    .book-card {
+        max-width: 250px;
+    }
+
+    
+}
+
+@media (max-width: 480px) {
+       
+    header nav ul {
+        gap: 15px;
+    }
+    
+    header nav ul li {
+        margin: 5px 0;
+    }
+    
+    .search-box {
+        max-width: 100%; 
+    }
+
+    .books-grid {
+        grid-template-columns: 1fr; /* 1 колонка - столбик */
+        gap: 20px;
+        justify-items: center;
+    }
+    
+    .book-card {
+        max-width: 300px; 
+        width: 100%;
+    }
+
+    .wrapper {
+    
+        padding-top: 0px;
+    }
+    
+    header {
+        padding: 20px 0;
+        margin-top: 15px;
+    }
+    
+    .search-input {
+        font-size: 14px;
+        padding: 10px 15px 10px 35px;
+    }
+    
+    .search-icon {
+        left: 10px;
+        width: 16px;
+        height: 16px;
+    }
+}
+
 
 
 

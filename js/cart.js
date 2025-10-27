@@ -1,3 +1,5 @@
+import { SELECTORS } from './const.js';
+
 export const CartModule = (() => {
     const STORAGE_KEY = 'books_cart'; 
     let cart = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -13,7 +15,6 @@ export const CartModule = (() => {
     const getCart = () => [...cart];
     
     const add = (book) => {
-        console.log('Добавляемая книга:', book);
         const existingBook = cart.find(item => item.id == book.id);
         
         if (existingBook) {
@@ -59,8 +60,8 @@ export const CartModule = (() => {
     };
 
     const updateCartCount = () => {
-        const countIcons = document.querySelectorAll('.count-iconn');
-        const cartCountText = document.querySelector('.cart-count');
+        const countIcons = document.querySelectorAll(SELECTORS.COUNT_ICONN);
+        const cartCountText = document.querySelector(SELECTORS.CART_COUNT);
         const totalCount = count();
         
         countIcons.forEach(icon => {
@@ -74,25 +75,20 @@ export const CartModule = (() => {
     };
 
     const renderCart = async () => {
-        const cartItemsContainer = document.querySelector('.cart-items');
+        const cartItemsContainer = document.querySelector(SELECTORS.CART_ITEMS);
         if (!cartItemsContainer) return;
 
         const subtotal = getTotalPrice();
-        const shipping = subtotal > 472.02 ? 0 : 80;
+        const shipping = subtotal > 474.2 ? 0 : 80;
         const total = subtotal + shipping;
+
+        const subtotalElement = document.querySelector(SELECTORS.SUB_EL);
+        const totalElement = document.querySelector(SELECTORS.TOT_EL);
+        const shippingElement =document.querySelector(SELECTORS.SHIPPING_E);
         
-
-        const subtotalElement = document.querySelector('.summary-row .sumrow');
-        const totalElement = document.querySelector('.summary-row.total span:last-child');
-        const shippingE = document.querySelector('.summary-row .ship');
-
-        if (shipping === 0) {
-        shippingE.textContent = 'FREE';
-        } else {
-        shippingE.textContent = `$${shipping.toFixed(2)}`;
-        }
         if (subtotalElement) subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
         if (totalElement) totalElement.textContent = `$${total.toFixed(2)}`;
+        if(shippingElement) shippingElement.textContent = `$${shipping.toFixed(2)}`;
 
         if (cart.length === 0) {
             cartItemsContainer.innerHTML = `
@@ -116,9 +112,8 @@ export const CartModule = (() => {
                                 </div>
                             </div>
                         </div>
+                        
                         <p class="item-author">${item.author}</p>
-                        <div class="book-rating">${'<i class="fas fa-star"></i>'.repeat(item.rating)}
-                       </div>
                         
                         <div class="quantity-controls">
                             <button class="quantity-btn minus" data-id="${item.id}">-</button>
@@ -135,21 +130,21 @@ export const CartModule = (() => {
     };
 
     const addCartEventListeners = () => {
-        document.querySelectorAll('.trash').forEach(button => {
+        document.querySelectorAll(SELECTORS.TRASH).forEach(button => {
             button.addEventListener('click', (e) => {
                 const id = e.currentTarget.dataset.id;
                 remove(id);
             });
         });
 
-        document.querySelectorAll('.quantity-btn.plus').forEach(button => {
+        document.querySelectorAll(SELECTORS.BTN_PLUS).forEach(button => {
             button.addEventListener('click', (e) => {
                 const id = e.currentTarget.dataset.id;
                 updateQuantity(id, 1);
             });
         });
 
-        document.querySelectorAll('.quantity-btn.minus').forEach(button => {
+        document.querySelectorAll(SELECTORS.BTN_MINUS).forEach(button => {
             button.addEventListener('click', (e) => {
                 const id = e.currentTarget.dataset.id;
                 updateQuantity(id, -1);

@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 async function addAddToCartListeners(books) {
     document.addEventListener('click', async (e) => {
         if (e.target.classList.contains('add-cart-btn') || 
-    e.target.closest('.add-cart-btn')) {
+            e.target.closest('.add-cart-btn')) {
             
             const button = e.target.classList.contains('add-cart-btn')  
                 ? e.target 
@@ -24,12 +24,10 @@ async function addAddToCartListeners(books) {
             
             const bookId = button.dataset.bookId;
             const book = books.find(b => b.id == bookId);
-            console.log('🛒 Добавляем в корзину:', bookId, book);
             
             if (book) {
                 CartModule.add(book);
                 
-                showAddToCartAnimation(button);
             }
         }
     });
